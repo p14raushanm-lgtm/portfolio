@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Raushan Mishra | Adobe Experience Platform Architect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Raushan Mishra - Multi Solution Architect specializing in Adobe Experience Platform, Real-Time CDP, and omni-channel personalization." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #0b1120;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --chip: #111827;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --transition: 200ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #0f172a 0, #020617 52%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    nav a:hover {
+      border-color: var(--accent-soft);
+      background-color: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-left {
+      padding: 24px 24px 26px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 50%), #020617;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 3.2vw, 40px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 620px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(156, 163, 175, 0.3);
+      background: var(--chip);
+      color: var(--muted);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .metric {
+      padding: 12px 12px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero-cta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #0b1120;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.6);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      padding: 6px;
+      border-radius: 32px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.24), transparent 60%);
+    }
+
+    .avatar-frame {
+      border-radius: 26px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      overflow: hidden;
+      background: #020617;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.85);
+    }
+
+    .avatar-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .location-pill {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      color: var(--muted);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 24px;
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 1);
+      padding: 18px 18px 20px;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .body-text {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    ul.compact {
+      list-style: none;
+      padding-left: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    ul.compact li {
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      background: var(--chip);
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 5px 9px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.2fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .experience-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .exp-role {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .exp-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding-left: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .exp-bullets li {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .exp-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+      top: 1px;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">Raushan Mishra</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Adobe Experience Platform | MarTech Strategy</div>
+        <h1 class="hero-title">Multi Solution Architect for Data‑Driven Personalisation</h1>
+        <p class="hero-subtitle">
+          Product and marketing technology leader specialising in Adobe Experience Platform, Real‑Time CDP and omni‑channel personalisation. 
+          Helps enterprises turn customer data into measurable growth across e‑commerce and digital channels.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Adobe Experience Platform</span>
+          <span class="tag">Real‑Time CDP</span>
+          <span class="tag">Journey Optimizer</span>
+          <span class="tag">Omni‑Channel CX</span>
+          <span class="tag">Agile Product Leadership</span>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-label">Direct bookings</div>
+            <div class="metric-value">+10 pts</div>
+            <div class="body-text" style="font-size:12px;">30% to 40% direct booking rate at Etihad.</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Retention</div>
+            <div class="metric-value">+10 pts</div>
+            <div class="body-text" style="font-size:12px;">Returning customers from 50% to 60%.</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Lead growth</div>
+            <div class="metric-value">5×</div>
+            <div class="body-text" style="font-size:12px;">Leads from 18k to 90k per week at Jio.</div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:raushannitjsr@gmail.com">Contact for AEP leadership roles</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/raushan-mishra/" target="_blank" rel="noopener">View LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="avatar-wrap">
+          <div class="avatar-frame">
+            <img src="LinkedIn_Profile_Pic.jpg" alt="Portrait of Raushan Mishra" />
+          </div>
+        </div>
+        <div class="location-pill">
+          Based in Bangalore · Open to global martech & AEP leadership roles
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Left column -->
+      <div>
+        <section id="about" class="card">
+          <h2 class="section-title">Profile</h2>
+          <p class="body-text">
+            Raushan leads next‑generation marketing technology transformations, with a focus on Adobe Experience Cloud and Adobe Experience Platform across airlines, telecom, and large‑scale digital businesses.
+            His work blends product thinking, solution architecture, and customer analytics to deliver measurable uplift in bookings, retention, and omni‑channel engagement.
+          </p>
+        </section>
+
+        <section id="impact" class="card">
+          <h2 class="section-title">Selected Impact</h2>
+          <ul class="compact">
+            <li>Increased Etihad’s direct booking rate from 30% to 40% in six months through AEP‑driven personalisation, CRO, and journey optimisation.</li>
+            <li>Raised returning customer share from 50% to 60% by launching hyper‑personalised journeys using Adobe Journey Optimizer and Adobe Target.</li>
+            <li>Reduced digital drop‑offs by 15% using omni‑channel orchestration and real‑time alerting with Adobe Analytics and Quantum Metric.</li>
+            <li>Scaled weekly lead capture for MyJio from 18k to 90k by optimising the lead management system and personalisation flows.</li>
+            <li>Grew verified buyer identification on IndiaMART from 0.5M to 2.4M per month, and verification from 80k to 1.2M per month, via identity and onboarding enhancements.</li>
+          </ul>
+        </section>
+
+        <section id="experience" class="card">
+          <h2 class="section-title">Experience</h2>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Product Owner – Marketing Technology & Customer Analytics</div>
+              <div class="exp-company">Etihad Airways · Abu Dhabi</div>
+              <div class="exp-meta">Dec 2023 – Present</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Owns marketing technology stack, leading Adobe Experience Platform, real‑time analytics, and omni‑channel campaign capabilities for e‑commerce.</li>
+                <li>Built a Customer 360 by integrating enterprise customer data into AEP, enabling advanced segmentation and activation.</li>
+                <li>Designed real‑time alerting and optimisation loops combining Adobe Analytics and Quantum Metric to improve conversion and reduce drop‑offs.</li>
+                <li>Leads an 8‑member internal team plus 6 consultants, aligning architects, marketers, and data teams on GDPR‑compliant use cases.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Customer Solutions Strategist</div>
+              <div class="exp-company">Adobe · Bengaluru</div>
+              <div class="exp-meta">May 2022 – Dec 2023</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Advised enterprise clients on MarTech roadmaps, identity strategy, and real‑time personalisation with Adobe Experience Cloud and AEP.</li>
+                <li>Drove adoption of Adobe Real‑Time CDP, enabling unified profiles, advanced segmentation, and privacy‑safe activation.</li>
+                <li>Led implementation of Adobe Web SDK to unify data collection and accelerate AEP integrations across digital channels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Consultant – Marketing Technology</div>
+              <div class="exp-company">Wipro · Bengaluru</div>
+              <div class="exp-meta">Mar 2021 – May 2022</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Delivered first‑party data, recommendations, and lead‑generation solutions leveraging Adobe Experience Cloud, Lytics CDP, and Hybris.</li>
+                <li>Unified offline and online data, device IDs, and CRM profiles to enable cross‑device personalisation and audience 360 views.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Associate Account Director – Adobe Audience Manager</div>
+              <div class="exp-company">Cheil Worldwide · Gurgaon</div>
+              <div class="exp-meta">May 2020 – Mar 2021</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Used Adobe Audience Manager and Adobe Analytics to improve ROAS across display, search, social, and video for Samsung e‑commerce.</li>
+                <li>Designed segmentation and Adobe Target‑driven web personalisation to support awareness, conversion, and lead‑generation campaigns.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Product Manager – Customer Data Platform</div>
+              <div class="exp-company">Reliance Jio · Mumbai</div>
+              <div class="exp-meta">Oct 2017 – May 2020</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Led Jio Unified Marketing Platform integrating SaaS CDP, analytics, and on‑prem DAM for personalisation at telecom scale.</li>
+                <li>Defined ~1700 attributes for Adobe Experience Cloud, creating 360° profiles for 350M+ users and powering upsell journeys.</li>
+                <li>Built personalisation, in‑app targeting, and A/B testing capabilities for Jio media and mobility apps.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Product Manager – E‑Commerce</div>
+              <div class="exp-company">IndiaMART · New Delhi</div>
+              <div class="exp-meta">Apr 2016 – Oct 2017</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Owned buyer onboarding, verification, and personalisation, improving identity resolution and recommended‑content performance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div>
+              <div class="exp-role">Software Developer</div>
+              <div class="exp-company">Amdocs · Pune</div>
+              <div class="exp-meta">Aug 2011 – Mar 2014</div>
+            </div>
+            <div>
+              <ul class="exp-bullets">
+                <li>Developed and customised Amdocs Activation Manager in Java/C for telecom clients, including LTE rollout for Vodafone Netherlands.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column -->
+      <div>
+        <section id="skills" class="card">
+          <h2 class="section-title">Skills & Focus Areas</h2>
+          <div class="body-text">
+            <strong>Adobe & MarTech Stack</strong>
+            <div class="pill-row">
+              <span class="pill">Adobe Experience Platform</span>
+              <span class="pill">Adobe Real‑Time CDP</span>
+              <span class="pill">Adobe Journey Optimizer</span>
+              <span class="pill">Adobe Customer Journey Analytics</span>
+              <span class="pill">Adobe Analytics</span>
+              <span class="pill">Adobe Target</span>
+              <span class="pill">Adobe Audience Manager</span>
+              <span class="pill">Adobe Web SDK</span>
+            </div>
+
+            <strong style="display:block;margin-top:10px;">Data, Privacy & Measurement</strong>
+            <div class="pill-row">
+              <span class="pill">Customer 360 & Identity</span>
+              <span class="pill">Omni‑channel Orchestration</span>
+              <span class="pill">OneTrust & Data Privacy</span>
+              <span class="pill">Quantum Metric</span>
+              <span class="pill">Experimentation & A/B Testing</span>
+            </div>
+
+            <strong style="display:block;margin-top:10px;">Marketing & Ad Tech</strong>
+            <div class="pill-row">
+              <span class="pill">Performance Marketing Strategy</span>
+              <span class="pill">Campaign Manager & GMP</span>
+              <span class="pill">Social & Programmatic</span>
+            </div>
+
+            <strong style="display:block;margin-top:10px;">Leadership & Ways of Working</strong>
+            <div class="pill-row">
+              <span class="pill">Agile Product Ownership</span>
+              <span class="pill">SAFe 6</span>
+              <span class="pill">Stakeholder Alignment</span>
+              <span class="pill">MarTech Roadmapping</span>
+              <span class="pill">Microsoft 365 Copilot</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="card">
+          <h2 class="section-title">Education & Certifications</h2>
+          <ul class="compact">
+            <li><strong>MBA</strong>, Indian Institute of Management Indore.</li>
+            <li><strong>B.Tech (Hons.), Computer Science & Engg.</strong>, NIT Jamshedpur.</li>
+            <li><strong>Digital Marketing Strategies: Data, Automation, AI & Analytics</strong>, Kellogg School of Management.</li>
+          </ul>
+          <ul class="compact" style="margin-top:10px;">
+            <li>Certified SAFe 6 Agile Product Manager.</li>
+            <li>Certified SAFe 6 Product Owner / Product Manager.</li>
+            <li>Adobe Certified Professional – Adobe Real‑Time CDP Business Practitioner.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">Current Transition</h2>
+          <p class="body-text">
+            From early 2026, Raushan is transitioning from Etihad Airways to a Senior Adobe Experience Platform Architect role at CGI in Bangalore, focusing on enterprise‑scale AEP implementations and GenAI‑infused use cases.
+          </p>
+        </section>
+
+        <section id="contact" class="card">
+          <h2 class="section-title">Contact</h2>
+          <ul class="compact">
+            <li><strong>Email:</strong> <a href="mailto:raushannitjsr@gmail.com">raushannitjsr@gmail.com</a></li>
+            <li><strong>Phone:</strong> +91‑9711099832</li>
+            <li><strong>Location:</strong> Bangalore, India</li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/raushan-mishra/" target="_blank" rel="noopener">linkedin.com/in/raushan-mishra</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Raushan Mishra · Adobe Experience Platform & MarTech Architecture
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
